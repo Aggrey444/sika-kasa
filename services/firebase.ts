@@ -8,10 +8,14 @@ import {
   onSnapshot, 
   serverTimestamp 
 } from "firebase/firestore";
-import { Transaction } from "../types";
+import { Transaction } from "../types.ts";
 
+/**
+ * Sensitive configuration is now sourced from environment variables.
+ * Set these in your Netlify site settings to ensure the app functions in production.
+ */
 const firebaseConfig = {
-  apiKey: "AIzaSyC4xCw1mwbUoQdNKwYw7oYSYKesMP2bc3c",
+  apiKey: process.env.FIREBASE_API_KEY || "",
   authDomain: "sika-kasa.firebaseapp.com",
   projectId: "sika-kasa",
   storageBucket: "sika-kasa.firebasestorage.app",

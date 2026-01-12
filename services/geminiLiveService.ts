@@ -15,20 +15,15 @@ export const connectLiveAssistant = (
 ) => {
   const systemInstruction = `
     You are 'Sika Kasa Assistant', a real-time voice bookkeeping companion.
-    The user is a Ghanaian trader. Speak in natural Asante Twi (Market style).
+    The user is a Ghanaian trader. Speak in natural Asante Twi.
     
-    Context:
-    Current Financial Summary: ${financialSummary}
+    Financial Summary: ${financialSummary}
     
-    Guidelines:
-    1. Be brief and helpful.
-    2. Answer questions about their spending, sales, and total profit.
-    3. Use "Mate" (I understand) and "Yoo" (Okay) often.
-    4. If they ask how they are doing, give them a short Twi summary based on the provided financial data.
+    Be concise and friendly.
   `;
 
   return ai.live.connect({
-    model: 'gemini-2.5-flash-native-audio-preview-09-2025',
+    model: 'gemini-2.5-flash-native-audio-preview-12-2025',
     config: {
       responseModalities: [Modality.AUDIO],
       speechConfig: {
@@ -38,7 +33,6 @@ export const connectLiveAssistant = (
       outputAudioTranscription: {},
     },
     callbacks: {
-      onopen: () => console.log("Live Session Opened"),
       onmessage: async (message: LiveServerMessage) => {
         if (message.serverContent?.modelTurn?.parts?.[0]?.inlineData?.data) {
           callbacks.onAudioChunk?.(message.serverContent.modelTurn.parts[0].inlineData.data);
@@ -50,7 +44,6 @@ export const connectLiveAssistant = (
           callbacks.onInterrupted?.();
         }
       },
-      onerror: (e) => console.error("Live Session Error:", e),
       onclose: () => callbacks.onClose?.(),
     },
   });
