@@ -1,0 +1,7 @@
+{
+  "name": "Sika Kasa",
+  "description": "Voice-based bookkeeping app for SMEs using Twi, powered by Gemini and Firebase.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
